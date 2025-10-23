@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Control - Edecanes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sidebar">
+    <h2>Panel</h2>
+    <ul>
+      <li class="active">Indicadores</li>
+      <li>Contenido</li>
+      <li>Anuncios</li>
+    </ul>
+  </div>
+
+  <div class="main-content">
+    <header>
+      <h1>Panel de Control</h1>
+    </header>
+
+    <!-- INDICADORES -->
+    <section class="section active" id="indicadores">
+      <h2>Indicadores</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Visitas</h3>
+          <p>12,450</p>
+        </div>
+        <div class="card">
+          <h3>Videos Subidos</h3>
+          <p>84</p>
+        </div>
+        <div class="card">
+          <h3>Fotos Vistas</h3>
+          <p>9,320</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENIDO -->
+    <section class="section" id="contenido">
+      <div class="section-header">
+        <h2>Contenido</h2>
+        <button id="btnAgregar">Agregar</button>
+      </div>
+
+      <!-- Formulario oculto -->
+      <form id="formAgregar" class="form-oculto">
+        <label for="videoUrl">Código del video (iframe o link)</label>
+        <textarea id="videoUrl" name="videoUrl" placeholder="Pega aquí el código del iframe..." required></textarea>
+        <button type="submit">Guardar</button>
+      </form>
+
+      <div class="lista-videos">
+        <div class="video-card">
+           <video src="WhatsApp Video 2025-01-14 at 5.35.39 PM.mp4" controls></video>
+          <p>Video de ejemplo</p>
+        </div>
+        <div class="video-card">
+           <video src="www.packs.xxx .mp4" controls></video>
+          <p>Video de ejemplo</p>
+        </div>
+        <div class="video-card">
+           <img src="WhatsApp Image 2025-01-14 at 5.35.35 PM (1).jpeg" alt="">
+          <p>Video de ejemplo</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANUNCIOS -->
+    <section class="section" id="anuncios">
+      <h2>Anuncios</h2>
+      <p>Gestión de campañas publicitarias aquí.</p>
+    </section>
+  </div>
+
+  <script>
+    // Cambiar de sección
+    document.querySelectorAll(".sidebar ul li").forEach((item, index) => {
+      item.addEventListener("click", () => {
+        document.querySelectorAll(".sidebar ul li").forEach(li => li.classList.remove("active"));
+        document.querySelectorAll(".section").forEach(sec => sec.classList.remove("active"));
+        item.classList.add("active");
+        document.querySelectorAll(".section")[index].classList.add("active");
+      });
+    });
+
+    // Mostrar/ocultar formulario
+    const btnAgregar = document.getElementById("btnAgregar");
+    const formAgregar = document.getElementById("formAgregar");
+    btnAgregar.addEventListener("click", () => {
+      formAgregar.classList.toggle("visible");
+    });
+  </script>
+</body>
+</html>
